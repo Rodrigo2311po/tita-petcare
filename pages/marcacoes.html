@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Marcações | Tita PetCare</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="container nav-container">
+
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">🐾</span>
+                <span>Tita <strong>PetCare</strong></span>
+            </a>
+
+            <nav class="nav">
+
+                <a href="../index.html">
+                    Início
+                </a>
+
+                <a href="servicos.html">
+                    Serviços
+                </a>
+
+                <a href="sobre.html">
+                    Sobre
+                </a>
+
+                <a href="galeria.html">
+                    Galeria
+                </a>
+
+                <a href="marcacoes.html" class="active">
+                    Marcações
+                </a>
+
+                <a href="contactos.html">
+                    Contactos
+                </a>
+
+            </nav>
+
+            <a href="marcacoes.html" class="nav-button">
+                Fazer marcação
+            </a>
+
+            <button
+                class="menu-button"
+                id="menuButton"
+                aria-label="Abrir menu">
+                ☰
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="services-hero">
+
+            <div class="container">
+
+                <span class="section-label">
+                    MARCAÇÕES
+                </span>
+
+                <h1>
+                    Vamos combinar tudo
+                    <span>com tranquilidade.</span>
+                </h1>
+
+                <p>
+                    Preencha o formulário com os dados necessários
+                    e envie-me o seu pedido de marcação. Depois de
+                    receber o pedido, entrarei em contacto consigo
+                    para confirmar a disponibilidade e combinar todos
+                    os detalhes.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORMULÁRIO -->
+
+        <section class="services-section">
+
+            <div class="container">
+
+                <div class="section-heading centered">
+
+                    <span class="section-label">
+                        PEDIDO DE MARCAÇÃO
+                    </span>
+
+                    <h2>
+                        Conte-me um pouco
+                        <span>sobre o seu animal.</span>
+                    </h2>
+
+                    <p>
+                        As informações abaixo ajudam-me a perceber
+                        as suas necessidades e a preparar o melhor
+                        acompanhamento possível.
+                    </p>
+
+                </div>
+
+
+                <div class="booking-layout">
+
+
+                    <!-- INFORMAÇÃO -->
+
+                    <div class="booking-info">
+
+                        <div class="booking-info-card">
+
+                            <span class="booking-info-icon">
+                                🐾
+                            </span>
+
+                            <h3>
+                                Como funciona?
+                            </h3>
+
+                            <p>
+                                Envie o seu pedido através deste formulário.
+                                Eu receberei a informação e verificarei
+                                a disponibilidade para as datas indicadas.
+                            </p>
+
+                        </div>
+
+
+                        <div class="booking-info-card">
+
+                            <span class="booking-info-icon">
+                                📅
+                            </span>
+
+                            <h3>
+                                Datas
+                            </h3>
+
+                            <p>
+                                Indique as datas em que precisa dos meus
+                                serviços. Se os horários forem importantes,
+                                pode indicá-los nas observações.
+                            </p>
+
+                        </div>
+
+
+                        <div class="booking-info-card">
+
+                            <span class="booking-info-icon">
+                                💬
+                            </span>
+
+                            <h3>
+                                Confirmação
+                            </h3>
+
+                            <p>
+                                O envio deste formulário corresponde a um
+                                pedido de marcação. A reserva só fica
+                                confirmada depois de eu entrar em contacto
+                                consigo.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FORMULÁRIO -->
+
+                    <div class="booking-form-wrapper">
+
+                        <form
+                            class="booking-form"
+                            id="bookingForm"
+                            action="#"
+                            method="POST">
+
+
+                            <!-- DADOS DO CLIENTE -->
+
+                            <div class="form-section">
+
+                                <span class="form-section-number">
+                                    01
+                                </span>
+
+                                <div>
+
+                                    <h3>
+                                        Os seus dados
+                                    </h3>
+
+                                    <p>
+                                        Preciso destes dados para poder
+                                        entrar em contacto consigo.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="nome">
+                                        Nome completo *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="nome"
+                                        name="nome"
+                                        placeholder="O seu nome"
+                                        autocomplete="name"
+                                        required>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="telefone">
+                                        Telefone *
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="telefone"
+                                        name="telefone"
+                                        placeholder="912 345 678"
+                                        autocomplete="tel"
+                                        required>
+
+                                </div>
+
+
+                                <div class="form-group form-full">
+
+                                    <label for="email">
+                                        E-mail *
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        placeholder="oseuemail@email.com"
+                                        autocomplete="email"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- DADOS DO ANIMAL -->
+
+                            <div class="form-section">
+
+                                <span class="form-section-number">
+                                    02
+                                </span>
+
+                                <div>
+
+                                    <h3>
+                                        Sobre o animal
+                                    </h3>
+
+                                    <p>
+                                        Algumas informações para eu
+                                        conhecer melhor quem vou acompanhar.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="animalNome">
+                                        Nome do animal *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="animalNome"
+                                        name="animal_nome"
+                                        placeholder="Nome do animal"
+                                        required>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="animalTipo">
+                                        Tipo de animal *
+                                    </label>
+
+                                    <select
+                                        id="animalTipo"
+                                        name="animal_tipo"
+                                        required>
+
+                                        <option value="">
+                                            Selecionar
+                                        </option>
+
+                                        <option value="cao">
+                                            Cão
+                                        </option>
+
+                                        <option value="gato">
+                                            Gato
+                                        </option>
+
+                                        <option value="outro">
+                                            Outro
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="quantidade">
+                                        Número de animais *
+                                    </label>
+
+                                    <select
+                                        id="quantidade"
+                                        name="quantidade"
+                                        required>
+
+                                        <option value="">
+                                            Selecionar
+                                        </option>
+
+                                        <option value="1">
+                                            1
+                                        </option>
+
+                                        <option value="2">
+                                            2
+                                        </option>
+
+                                        <option value="3">
+                                            3
+                                        </option>
+
+                                        <option value="4+">
+                                            4 ou mais
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="idade">
+                                        Idade aproximada
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="idade"
+                                        name="idade"
+                                        placeholder="Ex.: 3 anos">
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- SERVIÇO E DATAS -->
+
+                            <div class="form-section">
+
+                                <span class="form-section-number">
+                                    03
+                                </span>
+
+                                <div>
+
+                                    <h3>
+                                        A sua necessidade
+                                    </h3>
+
+                                    <p>
+                                        Indique o serviço e as datas
+                                        que pretende.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-grid">
+
+                                <div class="form-group form-full">
+
+                                    <label for="servico">
+                                        Serviço pretendido *
+                                    </label>
+
+                                    <select
+                                        id="servico"
+                                        name="servico"
+                                        required>
+
+                                        <option value="">
+                                            Selecionar serviço
+                                        </option>
+
+                                        <option value="pet-sitting">
+                                            Pet Sitting
+                                        </option>
+
+                                        <option value="passeios">
+                                            Passeios
+                                        </option>
+
+                                        <option value="visitas">
+                                            Visitas ao domicílio
+                                        </option>
+
+                                        <option value="companhia">
+                                            Companhia e cuidados
+                                        </option>
+
+                                        <option value="outro">
+                                            Outro
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="dataInicio">
+                                        Data de início *
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        id="dataInicio"
+                                        name="data_inicio"
+                                        required>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="dataFim">
+                                        Data de fim *
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        id="dataFim"
+                                        name="data_fim"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- OBSERVAÇÕES -->
+
+                            <div class="form-section">
+
+                                <span class="form-section-number">
+                                    04
+                                </span>
+
+                                <div>
+
+                                    <h3>
+                                        Mais alguma informação?
+                                    </h3>
+
+                                    <p>
+                                        Conte-me tudo o que considerar
+                                        importante.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="mensagem">
+                                    Observações
+                                </label>
+
+                                <textarea
+                                    id="mensagem"
+                                    name="mensagem"
+                                    rows="6"
+                                    placeholder="Ex.: rotinas, necessidades especiais, horários, medicação ou qualquer outra informação importante..."></textarea>
+
+                            </div>
+
+
+                            <!-- PRIVACIDADE -->
+
+                            <div class="form-privacy">
+
+                                <input
+                                    type="checkbox"
+                                    id="privacidade"
+                                    name="privacidade"
+                                    required>
+
+                                <label for="privacidade">
+
+                                    Confirmo que os dados que forneci
+                                    podem ser utilizados para responder
+                                    ao meu pedido de marcação.
+
+                                </label>
+
+                            </div>
+
+
+                            <!-- BOTÃO -->
+
+                            <button
+                                type="submit"
+                                class="button button-primary form-submit">
+
+                                Enviar pedido de marcação →
+
+                            </button>
+
+
+                            <p class="form-note">
+                                O envio deste formulário não garante
+                                automaticamente a disponibilidade.
+                                Entrarei em contacto consigo para confirmar
+                                a marcação.
+                            </p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CTA -->
+
+        <section class="cta">
+
+            <div class="container">
+
+                <div class="cta-box">
+
+                    <div class="cta-content">
+
+                        <span class="section-label">
+                            TEM ALGUMA DÚVIDA?
+                        </span>
+
+                        <h2>
+                            Fale diretamente
+                            <span>comigo.</span>
+                        </h2>
+
+                        <p>
+                            Se preferir falar comigo antes de fazer
+                            a marcação, pode entrar em contacto comigo
+                            através da página de contactos.
+                        </p>
+
+                        <a
+                            href="contactos.html"
+                            class="button button-light">
+
+                            Contactar →
+
+                        </a>
+
+                    </div>
+
+                    <div class="cta-paw">
+                        🐾
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container footer-grid">
+
+
+            <div class="footer-brand">
+
+                <a href="../index.html" class="logo">
+
+                    <span class="logo-icon">
+                        🐾
+                    </span>
+
+                    <span>
+                        Tita <strong>PetCare</strong>
+                    </span>
+
+                </a>
+
+                <p>
+                    Cuido dos seus animais
+                    com todo o carinho.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Navegação
+                </h4>
+
+                <a href="../index.html">
+                    Início
+                </a>
+
+                <a href="servicos.html">
+                    Serviços
+                </a>
+
+                <a href="sobre.html">
+                    Sobre
+                </a>
+
+                <a href="galeria.html">
+                    Galeria
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>
+                    Informação
+                </h4>
+
+                <a href="marcacoes.html">
+                    Marcações
+                </a>
+
+                <a href="contactos.html">
+                    Contactos
+                </a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h4>
+                    Vamos conversar?
+                </h4>
+
+                <p>
+                    Se tiver alguma dúvida ou quiser saber mais
+                    sobre os meus serviços, entre em contacto comigo.
+                </p>
+
+                <a
+                    href="contactos.html"
+                    class="text-link">
+
+                    Contactar →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="container">
+
+                <p>
+                    © 2026 Tita PetCare.
+                    Todos os direitos reservados.
+                </p>
+
+                <p>
+                    Feito com 🐾
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="../js/supabase.js"></script>
+
+<script src="../js/script.js"></script>
+
+</body>
+</html>
