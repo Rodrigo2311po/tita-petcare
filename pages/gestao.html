@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Área de Gestão | Tita PetCare</title>
+
+    <link
+        rel="stylesheet"
+        href="../css/style.css"
+    >
+
+    <style>
+
+        body {
+            background: #f7f5f1;
+        }
+
+        .management-page {
+            min-height: 100vh;
+            padding: 40px 20px 60px;
+        }
+
+        .management-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+
+        /* =====================================================
+           CABEÇALHO
+        ===================================================== */
+
+        .management-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .management-title h1 {
+            margin: 0 0 8px;
+        }
+
+        .management-title p {
+            margin: 0;
+            color: #777;
+        }
+
+        .management-header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .refresh-button,
+        .logout-button {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .refresh-button {
+            background: white;
+            color: #333;
+            border: 1px solid #e5e2dc;
+        }
+
+        .refresh-button:hover {
+            background: #f3f1ed;
+        }
+
+        .logout-button {
+            background: #333;
+            color: white;
+        }
+
+        .logout-button:hover {
+            opacity: 0.9;
+        }
+
+
+        /* =====================================================
+           AVISO DE MARCAÇÕES PENDENTES
+        ===================================================== */
+
+        .pending-alert {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            margin-bottom: 25px;
+            padding: 17px 20px;
+
+            border: 1px solid #e2c27a;
+            border-radius: 15px;
+
+            background: #fff8e7;
+            color: #604800;
+
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .pending-alert.is-empty {
+            border-color: #cfe5d2;
+            background: #edf6ee;
+            color: #315b38;
+        }
+
+        .pending-alert-icon {
+            width: 42px;
+            height: 42px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: rgba(197, 139, 25, 0.14);
+
+            font-size: 19px;
+        }
+
+        .pending-alert.is-empty .pending-alert-icon {
+            background: rgba(63, 125, 77, 0.12);
+        }
+
+        .pending-alert-content {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .pending-alert-content strong {
+            font-size: 14px;
+        }
+
+        .pending-alert-content span {
+            color: inherit;
+            opacity: 0.75;
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           ESTATÍSTICAS
+        ===================================================== */
+
+        .management-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card span {
+            display: block;
+            color: #777;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 32px;
+            line-height: 1;
+        }
+
+        .stat-card.pending {
+            border-left: 4px solid #b8860b;
+        }
+
+        .stat-card.confirmed {
+            border-left: 4px solid #3f7d4d;
+        }
+
+        .stat-card.cancelled {
+            border-left: 4px solid #a94343;
+        }
+
+
+        /* =====================================================
+           CALENDÁRIO
+        ===================================================== */
+
+        .management-calendar {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .calendar-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .calendar-header-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calendar-month-title {
+            margin: 7px 0 4px;
+            font-family: var(--font-title);
+            font-size: 34px;
+            line-height: 1.05;
+            text-transform: capitalize;
+        }
+
+        .calendar-header p {
+            margin: 0;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .calendar-navigation {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .calendar-nav-button,
+        .calendar-today-button {
+            min-height: 42px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .calendar-nav-button {
+            width: 42px;
+            padding: 0;
+            border: 1px solid #e5e2dc;
+            background: white;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .calendar-nav-button:hover {
+            background: #f3f1ed;
+        }
+
+        .calendar-today-button {
+            min-width: 125px;
+            padding: 0 16px;
+            border: none;
+            background: #3f5f4b;
+            color: white;
+        }
+
+        .calendar-today-button:hover {
+            opacity: 0.9;
+        }
+
+        .calendar-weekdays,
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+        }
+
+        .calendar-weekdays {
+            margin-bottom: 8px;
+        }
+
+        .calendar-weekdays span {
+            padding: 8px;
+            color: #888;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .calendar-grid {
+            gap: 8px;
+        }
+
+        .calendar-day {
+            position: relative;
+            min-height: 110px;
+            padding: 10px;
+            border: 1px solid #eeeae4;
+            border-radius: 12px;
+            background: #fcfbf8;
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .calendar-day.empty {
+            background: transparent;
+            border-color: transparent;
+        }
+
+
+        /* DIA DE HOJE */
+
+        .calendar-day.today {
+            border-color: #617d68;
+            background: #edf4ee;
+
+            box-shadow:
+                inset 0 0 0 1px #617d68,
+                0 5px 18px rgba(63, 95, 75, 0.08);
+        }
+
+        .calendar-day-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 30px;
+            height: 30px;
+
+            margin-bottom: 7px;
+
+            border-radius: 50%;
+
+            color: #444;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .calendar-day.today .calendar-day-number {
+            background: #3f5f4b;
+            color: white;
+
+            box-shadow:
+                0 4px 10px rgba(63, 95, 75, 0.22);
+        }
+
+
+        /* =====================================================
+           RESERVAS NO CALENDÁRIO
+        ===================================================== */
+
+        .calendar-booking {
+            display: block;
+
+            width: 100%;
+
+            margin-top: 5px;
+
+            padding: 6px 8px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            overflow: hidden;
+
+            cursor: pointer;
+
+            text-align: left;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            transition:
+                transform 0.2s ease,
+                filter 0.2s ease;
+        }
+
+        .calendar-booking:hover {
+            transform: translateY(-1px);
+            filter: brightness(0.96);
+        }
+
+        .calendar-booking.pending {
+            background: #f2c94c;
+            color: #4a3600;
+
+            border-left: 4px solid #b8860b;
+
+            box-shadow:
+                0 3px 8px rgba(184, 134, 11, 0.16);
+        }
+
+        .calendar-booking.confirmed {
+            background: #79b889;
+            color: #153d20;
+
+            border-left: 4px solid #3f7d4d;
+
+            box-shadow:
+                0 3px 8px rgba(63, 125, 77, 0.14);
+        }
+
+        .calendar-booking.cancelled {
+            background: #e58b8b;
+            color: #5c2020;
+
+            border-left: 4px solid #a94343;
+
+            box-shadow:
+                0 3px 8px rgba(169, 67, 67, 0.14);
+        }
+
+        .calendar-more {
+            margin-top: 5px;
+            color: #777;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+
+        /* =====================================================
+           LEGENDA
+        ===================================================== */
+
+        .calendar-legend {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 20px;
+            color: #777;
+            font-size: 12px;
+        }
+
+        .calendar-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.pending {
+            background: #b8860b;
+        }
+
+        .legend-dot.confirmed {
+            background: #3f7d4d;
+        }
+
+        .legend-dot.cancelled {
+            background: #a94343;
+        }
+
+        .legend-dot.today {
+            background: #3f5f4b;
+        }
+
+
+        /* =====================================================
+           BARRA DE FERRAMENTAS
+        ===================================================== */
+
+        .management-toolbar {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-title {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .toolbar-title strong {
+            font-size: 18px;
+        }
+
+        .toolbar-title span {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .toolbar-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-input,
+        .management-toolbar select {
+            padding: 11px 14px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            font-size: 15px;
+            background: white;
+            box-sizing: border-box;
+        }
+
+        .search-input {
+            min-width: 280px;
+        }
+
+        .search-input:focus,
+        .management-toolbar select:focus {
+            outline: none;
+            border-color: #aaa;
+        }
+
+
+        /* =====================================================
+           RESERVAS
+        ===================================================== */
+
+        .bookings-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .booking-card {
+            position: relative;
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .booking-card.pending-highlight {
+            border: 1px solid #e2c27a;
+
+            box-shadow:
+                0 12px 35px rgba(180, 130, 40, 0.12);
+        }
+
+        .booking-card.pending-highlight::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            bottom: 0;
+            left: 0;
+
+            width: 4px;
+
+            border-radius: 16px 0 0 16px;
+
+            background: #c58b19;
+        }
+
+        .pending-notice {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            margin-top: 11px;
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            background: #fff4d8;
+            color: #8a5a00;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .pending-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #c58b19;
+        }
+
+        .booking-top {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: flex-start;
+
+            gap: 20px;
+
+            margin-bottom: 20px;
+        }
+
+        .booking-name {
+            margin: 0 0 6px;
+
+            font-size: 21px;
+        }
+
+        .booking-email {
+            margin: 0;
+
+            color: #777;
+        }
+
+        .booking-status {
+            display: inline-block;
+
+            padding: 7px 12px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            white-space: nowrap;
+        }
+
+        .status-pendente {
+            background: #fff1d6;
+            color: #8a5a00;
+        }
+
+        .status-confirmada {
+            background: #e4f5e8;
+            color: #26723b;
+        }
+
+        .status-cancelada {
+            background: #f9e3e3;
+            color: #9a3030;
+        }
+
+        .booking-details {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px 25px;
+
+            margin-bottom: 22px;
+        }
+
+        .booking-detail {
+            padding: 10px 0;
+
+            border-bottom: 1px solid #eee;
+        }
+
+        .booking-detail strong {
+            display: block;
+
+            margin-bottom: 4px;
+
+            font-size: 13px;
+
+            color: #777;
+        }
+
+        .booking-detail span {
+            display: block;
+        }
+
+        .booking-message {
+            background: #f8f7f4;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            margin-bottom: 20px;
+        }
+
+        .booking-message strong {
+            display: block;
+
+            margin-bottom: 6px;
+        }
+
+        .booking-message p {
+            margin: 0;
+
+            line-height: 1.6;
+        }
+
+        .booking-actions {
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+        }
+
+        .booking-actions button {
+            border: none;
+
+            padding: 11px 15px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+            transition:
+                opacity 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .booking-actions button:hover {
+            opacity: 0.85;
+
+            transform: translateY(-1px);
+        }
+
+        .confirm-button {
+            background: #e4f5e8;
+            color: #26723b;
+        }
+
+        .cancel-button {
+            background: #f9e3e3;
+            color: #9a3030;
+        }
+
+        .edit-button {
+            background: #eee9df;
+            color: #5d5548;
+        }
+
+        .delete-button {
+            background: #333;
+            color: white;
+        }
+
+
+        /* =====================================================
+           ESTADOS
+        ===================================================== */
+
+        .empty-state {
+            background: white;
+
+            padding: 60px 25px;
+
+            border-radius: 16px;
+
+            text-align: center;
+
+            color: #777;
+        }
+
+        .loading-state {
+            text-align: center;
+
+            padding: 50px;
+
+            color: #777;
+        }
+
+        .error-state {
+            background: #f9e3e3;
+
+            color: #9a3030;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            text-align: center;
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .edit-modal {
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 2000;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+        .edit-modal.is-open {
+            display: flex;
+        }
+
+        .edit-modal-overlay {
+            position: absolute;
+
+            inset: 0;
+
+            background: rgba(0, 0, 0, 0.45);
+
+            backdrop-filter: blur(4px);
+        }
+
+        .edit-modal-content {
+            position: relative;
+
+            width: 100%;
+
+            max-width: 850px;
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 25px 80px rgba(0, 0, 0, 0.18);
+        }
+
+        .edit-modal-header {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: flex-start;
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+        }
+
+        .edit-modal-header h2 {
+            margin: 8px 0 0;
+
+            font-family: var(--font-title);
+
+            font-size: 32px;
+
+            line-height: 1.1;
+        }
+
+        .edit-modal-close {
+            width: 40px;
+            height: 40px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #f3f1ed;
+
+            font-size: 25px;
+
+            cursor: pointer;
+        }
+
+        .edit-modal-close:hover {
+            background: #e8e4dd;
+        }
+
+        .edit-form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+        }
+
+        .edit-form-group {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+        .edit-form-full {
+            grid-column: 1 / -1;
+        }
+
+        .edit-form-group label {
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+        .edit-form-group input,
+        .edit-form-group select,
+        .edit-form-group textarea {
+            width: 100%;
+
+            padding: 12px 14px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 10px;
+
+            font: inherit;
+
+            background: white;
+
+            box-sizing: border-box;
+        }
+
+        .edit-form-group input:focus,
+        .edit-form-group select:focus,
+        .edit-form-group textarea:focus {
+            outline: none;
+
+            border-color: #999;
+        }
+
+        .edit-form-message {
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 12px 15px;
+
+            border-radius: 10px;
+        }
+
+        .edit-form-message.show {
+            display: block;
+        }
+
+        .edit-form-message.error {
+            background: #f9e3e3;
+            color: #9a3030;
+        }
+
+        .edit-form-message.success {
+            background: #e4f5e8;
+            color: #26723b;
+        }
+
+        .edit-modal-actions {
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 10px;
+
+            margin-top: 25px;
+        }
+
+        .edit-modal-actions button {
+            border: none;
+
+            padding: 12px 18px;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+        }
+
+        .edit-cancel-button {
+            background: #f3f1ed;
+
+            color: #333;
+        }
+
+        .edit-save-button {
+            background: #333;
+
+            color: white;
+        }
+
+        .edit-save-button:disabled {
+            opacity: 0.6;
+
+            cursor: wait;
+        }
+
+
+        /* =====================================================
+           RESPONSIVO
+        ===================================================== */
+
+        @media (max-width: 950px) {
+
+            .management-stats {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 800px) {
+
+            .management-header {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+            .management-header-actions {
+                width: 100%;
+            }
+
+            .refresh-button,
+            .logout-button {
+                flex: 1;
+            }
+
+            .booking-details {
+                grid-template-columns: 1fr;
+            }
+
+            .management-toolbar {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+            .toolbar-controls {
+                width: 100%;
+            }
+
+            .search-input,
+            .management-toolbar select {
+                width: 100%;
+
+                min-width: 0;
+            }
+
+            .calendar-header {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
+            .calendar-navigation {
+                width: 100%;
+            }
+
+            .calendar-nav-button {
+                flex: 1;
+            }
+
+            .calendar-today-button {
+                flex: 2;
+            }
+
+            .calendar-day {
+                min-height: 80px;
+
+                padding: 7px;
+            }
+
+            .calendar-weekdays span {
+                padding: 5px 2px;
+
+                font-size: 9px;
+            }
+
+            .calendar-booking {
+                font-size: 9px;
+
+                padding: 5px;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .edit-modal {
+                align-items: flex-start;
+
+                padding: 12px;
+            }
+
+            .edit-modal-content {
+                max-height: 94vh;
+
+                padding: 22px;
+            }
+
+            .edit-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .edit-form-full {
+                grid-column: auto;
+            }
+
+            .edit-modal-actions {
+                flex-direction: column;
+            }
+
+            .edit-modal-actions button {
+                width: 100%;
+            }
+
+            .calendar-month-title {
+                font-size: 29px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .pending-alert {
+                align-items: flex-start;
+                padding: 15px;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .management-page {
+                padding: 25px 15px 40px;
+            }
+
+            .management-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-card {
+                padding: 20px;
+            }
+
+            .booking-top {
+                flex-direction: column;
+            }
+
+            .booking-actions {
+                flex-direction: column;
+            }
+
+            .booking-actions button {
+                width: 100%;
+            }
+
+            .pending-notice {
+                font-size: 11px;
+            }
+
+            .management-calendar {
+                padding: 18px;
+            }
+
+            .calendar-day {
+                min-height: 70px;
+            }
+
+            .calendar-month-title {
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <main class="management-page">
+
+        <div class="management-container">
+
+
+            <!-- =================================================
+                 CABEÇALHO
+            ================================================== -->
+
+            <header class="management-header">
+
+                <div class="management-title">
+
+                    <h1>
+                        Área de gestão
+                    </h1>
+
+                    <p>
+                        Bem-vinda à gestão das suas marcações.
+                    </p>
+
+                </div>
+
+
+                <div class="management-header-actions">
+
+                    <button
+                        type="button"
+                        id="refreshButton"
+                        class="refresh-button"
+                    >
+                        ↻ Atualizar
+                    </button>
+
+                    <button
+                        type="button"
+                        id="logoutButton"
+                        class="logout-button"
+                    >
+                        Terminar sessão
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 AVISO DE MARCAÇÕES PENDENTES
+            ================================================== -->
+
+            <div
+                id="pendingAlert"
+                class="pending-alert"
+                aria-live="polite"
+            >
+
+                <div class="pending-alert-icon">
+                    🔔
+                </div>
+
+                <div class="pending-alert-content">
+
+                    <strong id="pendingAlertTitle">
+                        A verificar marcações...
+                    </strong>
+
+                    <span id="pendingAlertText">
+                        Aguarde um momento.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 ESTATÍSTICAS
+            ================================================== -->
+
+            <section class="management-stats">
+
+                <div class="stat-card">
+
+                    <span>
+                        Total de marcações
+                    </span>
+
+                    <strong id="totalBookings">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card pending">
+
+                    <span>
+                        Pendentes
+                    </span>
+
+                    <strong id="pendingBookings">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card confirmed">
+
+                    <span>
+                        Confirmadas
+                    </span>
+
+                    <strong id="confirmedBookings">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat-card cancelled">
+
+                    <span>
+                        Canceladas
+                    </span>
+
+                    <strong id="cancelledBookings">
+                        0
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 CALENDÁRIO
+            ================================================== -->
+
+            <section class="management-calendar">
+
+                <div class="calendar-header">
+
+                    <div class="calendar-header-info">
+
+                        <span class="section-label">
+                            CALENDÁRIO
+                        </span>
+
+                        <h2
+                            id="calendarMonthLabel"
+                            class="calendar-month-title"
+                        >
+                            A carregar...
+                        </h2>
+
+                        <p>
+                            Consulte as reservas do mês selecionado.
+                        </p>
+
+                    </div>
+
+
+                    <div class="calendar-navigation">
+
+                        <button
+                            type="button"
+                            id="previousMonth"
+                            class="calendar-nav-button"
+                            aria-label="Mês anterior"
+                        >
+                            ←
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="todayMonth"
+                            class="calendar-today-button"
+                        >
+                            Este mês
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="nextMonth"
+                            class="calendar-nav-button"
+                            aria-label="Mês seguinte"
+                        >
+                            →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calendar-weekdays">
+
+                    <span>Seg</span>
+                    <span>Ter</span>
+                    <span>Qua</span>
+                    <span>Qui</span>
+                    <span>Sex</span>
+                    <span>Sáb</span>
+                    <span>Dom</span>
+
+                </div>
+
+
+                <div
+                    id="calendarGrid"
+                    class="calendar-grid"
+                ></div>
+
+
+                <div class="calendar-legend">
+
+                    <span>
+
+                        <i class="legend-dot pending"></i>
+
+                        Pendente
+
+                    </span>
+
+
+                    <span>
+
+                        <i class="legend-dot confirmed"></i>
+
+                        Confirmada
+
+                    </span>
+
+
+                    <span>
+
+                        <i class="legend-dot cancelled"></i>
+
+                        Cancelada
+
+                    </span>
+
+
+                    <span>
+
+                        <i class="legend-dot today"></i>
+
+                        Hoje
+
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 FERRAMENTAS
+            ================================================== -->
+
+            <section class="management-toolbar">
+
+                <div class="toolbar-title">
+
+                    <strong>
+                        Marcações
+                    </strong>
+
+                    <span id="resultsCount">
+                        A carregar...
+                    </span>
+
+                </div>
+
+
+                <div class="toolbar-controls">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Pesquisar nome, email ou animal..."
+                        autocomplete="off"
+                    >
+
+
+                    <select id="statusFilter">
+
+                        <option value="todas">
+                            Todas
+                        </option>
+
+                        <option value="pendente">
+                            Pendentes
+                        </option>
+
+                        <option value="confirmada">
+                            Confirmadas
+                        </option>
+
+                        <option value="cancelada">
+                            Canceladas
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 LISTA
+            ================================================== -->
+
+            <section
+                id="bookingsList"
+                class="bookings-list"
+            >
+
+                <div class="loading-state">
+                    A carregar marcações...
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         MODAL DE EDIÇÃO
+    ====================================================== -->
+
+    <div
+        id="editModal"
+        class="edit-modal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="edit-modal-overlay"
+            data-close-modal
+        ></div>
+
+
+        <div class="edit-modal-content">
+
+            <div class="edit-modal-header">
+
+                <div>
+
+                    <span class="section-label">
+                        EDITAR MARCAÇÃO
+                    </span>
+
+                    <h2>
+                        Corrigir dados da reserva
+                    </h2>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="closeEditModal"
+                    class="edit-modal-close"
+                    aria-label="Fechar"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="editBookingForm">
+
+                <input
+                    type="hidden"
+                    id="editId"
+                >
+
+
+                <div class="edit-form-grid">
+
+                    <div class="edit-form-group">
+
+                        <label for="editNome">
+                            Nome completo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editNome"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="edit-form-group">
+
+                        <label for="editTelefone">
+                            Telefone
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="editTelefone"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="edit-form-group edit-form-full">
+
+                        <label for="editEmail">
+                            E-mail
+                        </label>
+
+                        <input
+                            type="email"
+                            id="editEmail"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="edit-form-group">
+
+                        <label for="editAnimalNome">
+                            Nome do animal
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editAnimalNome"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="edit-form-group">
+
+                        <label for="editAnimalTipo">
+                            Tipo de animal
+                        </label>
+
+                        <select
+                            id="editAnimalTipo"
+                            required
+                        >
+
+                            <option value="cao">
+                                Cão
+                            </option>
+
+                            <option value="gato">
+                                Gato
+                            </option>
+
+                            <option value="outro">
+                                Outro
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="edit-form-group">
+
+                        <label for="editQuantidade">
+                            Número de animais
+                        </label>
+
+                        <select
+                            id="editQuantidade"
+                            required
+                        >
+
+                            <option value="1">
+                                1
+                            </option>
+
+                            <option value="2">
+                                2
+                            </option>
+
+                            <option value="3">
+                                3
+                            </option>
+
+                            <option value="4+">
+                                4 ou mais
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="edit-form-group">
+
+                        <label for="editIdade">
+                            Idade aproximada
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editIdade"
+                        >
+
+                    </div>
+
+
+                    <div class="edit-form-group edit-form-full">
+
+                        <label for="editServico">
+                            Serviço
+                        </label>
+
+                        <select
+                            id="editServico"
+                            required
+                        >
+
+                            <option value="pet-sitting">
+                                Pet Sitting
+                            </option>
+
+                            <option value="passeios">
+                                Passeios
+                            </option>
+
+                            <option value="visitas">
+                                Visitas ao domicílio
+                            </option>
+
+                            <option value="companhia">
+                                Companhia e cuidados
+                            </option>
+
+                            <option value="outro">
+                                Outro
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="edit-form-group">
+
+                        <label for="editDataInicio">
+                            Data de início
+                        </label>
+
+                        <input
+                            type="date"
+                            id="editDataInicio"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="edit-form-group">
+
+                        <label for="editDataFim">
+                            Data de fim
+                        </label>
+
+                        <input
+                            type="date"
+                            id="editDataFim"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="edit-form-group edit-form-full">
+
+                        <label for="editMensagem">
+                            Observações
+                        </label>
+
+                        <textarea
+                            id="editMensagem"
+                            rows="5"
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="editFormMessage"
+                    class="edit-form-message"
+                ></div>
+
+
+                <div class="edit-modal-actions">
+
+                    <button
+                        type="button"
+                        id="cancelEditButton"
+                        class="edit-cancel-button"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="edit-save-button"
+                    >
+                        Guardar alterações
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../js/supabase.js"></script>
+
+    <script src="../js/gestao.js"></script>
+
+</body>
+
+</html>
